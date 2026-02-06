@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>User Management</title>
+</head>
+<body>
+  <h2>Add User</h2>
+
+  <input id="name" placeholder="Name"><br><br>
+  <input id="email" placeholder="Email"><br><br>
+  <input id="age" placeholder="Age"><br><br>
+
+  <button onclick="addUser()">Add User</button>
+
+  <script>
+    function addUser() {
+      fetch("/api/users", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: document.getElementById("name").value,
+          email: document.getElementById("email").value,
+          age: parseInt(document.getElementById("age").value)
+        })
+      })
+      .then(res => res.json())
+      .then(data => alert("User added with ID: " + data.id))
+      .catch(err => alert("Error adding user"));
+    }
+  </script>
+</body>
+</html>
